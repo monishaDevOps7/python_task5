@@ -1,0 +1,115 @@
+TASK 1: User Info Manager 
+
+def create_user(name, age, role):
+    return {
+        "name": name.title(),
+        "age": age,
+        "role": role
+    }
+
+users = []
+
+Add sample users
+users.append(create_user("abin", 23, "DevOps Engineer"))
+users.append(create_user("monisha", 22, "Teacher"))
+
+print("\n All Users:")
+for user in users:
+    print(user)
+
+
+TASK 2: Dynamic Calculator 
+
+def calculate_total(*numbers):
+    total = sum(numbers)
+    avg = total / len(numbers) if numbers else 0
+    return total, avg
+
+total, avg = calculate_total(10, 20, 30, 40)
+
+print("\n Calculator:")
+print("Total:", total)
+print("Average:", avg)
+
+
+TASK 3: Keyword Config 
+
+def system_config(**settings):
+    print("\n⚙️ System Config:")
+    for key, value in settings.items():
+        print(f"{key}: {value}")
+
+system_config(mode="debug", version="1.0", user="admin")
+
+
+TASK 4: Factorial (Recursion)
+
+def factorial(n):
+    if n < 0:
+        return " Error: Negative number"
+    elif n == 0:
+        return 1
+    else:
+        return n * factorial(n - 1)
+
+print("\n Factorial:")
+print("5! =", factorial(5))
+print("-3! =", factorial(-3))
+
+
+TASK 5: Generator 
+
+def square_generator(n):
+    for i in range(n):
+        yield i * i
+
+gen = square_generator(5)
+lst = [i * i for i in range(5)]
+
+print("\n Generator vs List:")
+print("Generator:", gen)
+print("List:", lst)
+print("Generator Type:", type(gen))
+print("List Type:", type(lst))
+
+
+TASK 6: Exception Handling 
+
+print("\n Division Module:")
+
+try:
+    num = int(input("Enter numerator: "))
+    den = int(input("Enter denominator: "))
+    result = num / den
+    print("Result:", result)
+
+except ZeroDivisionError:
+    print(" Cannot divide by zero")
+
+except ValueError:
+    print(" Invalid input")
+
+finally:
+    print(" Program Completed")
+
+
+TASK 7: File Handling
+
+print("\n File Handling:")
+
+# Write to file
+file = open("team_data.txt", "w")
+
+for user in users:
+    file.write(f"{user['name']}, {user['age']}, {user['role']}\n")
+
+file.close()
+
+# Read file
+file = open("team_data.txt", "r")
+content = file.read()
+print("\nFile Content:\n", content)
+
+# Check file closed
+file.close()
+print("File Closed:", file.closed)
